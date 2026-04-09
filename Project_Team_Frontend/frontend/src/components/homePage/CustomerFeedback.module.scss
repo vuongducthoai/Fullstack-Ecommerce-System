@@ -1,0 +1,52 @@
+.feedback {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  font-weight: 800; // đậm hơn
+  font-size: 2rem;  // to hơn (tuỳ chỉnh)
+}
+
+
+.viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.arrowBtn {
+  background: transparent;
+  border-radius: 50%;
+  &:hover {
+    background: #f0f0f0;
+  }
+  margin: 0 3px;
+}
+
+.track {
+  display: flex;
+}
+
+.card {
+  flex: 0 0 calc(100% / 3 - 1rem);// hiển thị 3 feedback
+  box-sizing: border-box;
+  padding: 1.5rem;
+  margin: 0.5rem;
+  background: #fff;
+
+  border: 1px solid #e5e7eb; // viền xám nhạt
+  border-radius: 12px;       // bo góc mềm mại
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); // bóng nhẹ
+  
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-4px); // nổi lên khi hover
+  }
+}
+

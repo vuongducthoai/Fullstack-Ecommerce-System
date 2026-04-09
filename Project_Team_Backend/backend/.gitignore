@@ -1,0 +1,8 @@
+/node_modules
+/vendor
+/.idea
+.idea/
+.env
+package-lock.json
+package.json
+src/config/ggcloud.json

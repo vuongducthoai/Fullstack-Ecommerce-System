@@ -1,0 +1,478 @@
+/* components/checkoutPage/CheckoutPage.module.scss */
+
+// Kế thừa các biến hoặc style chung nếu có (ví dụ: màu sắc, font)
+// @import '../../styles/variables.scss';
+
+// --- Bố cục chung ---
+.page {
+  background-color: #f9fafb; // Màu nền nhạt cho toàn trang
+  min-height: 100vh;
+  padding: 50px 1rem;
+}
+
+.breadcrumb {
+  margin-top: -20px;
+  padding: 0.5rem;
+  background-color: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.875rem;
+  display: flex;
+  position: fixed;
+  align-items: center;
+  flex-wrap: wrap; // Cho phép xuống dòng nếu quá dài
+  padding-left: 15px;
+
+ a, button {
+    color: #00000099;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: inherit;
+    padding: 0 10px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .separator {
+    color: #999;
+    font-size: 12px;
+  }
+
+  .active {
+    color: #000;
+  }
+}
+
+.body {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.checkoutGrid {
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr; // Mặc định 1 cột
+  gap: 1.5rem; // Giảm khoảng cách
+
+  @media (min-width: 992px) { // Chuyển sang 2 cột trên màn hình lớn (lg)
+    grid-template-columns: 1fr 350px; // Cột trái linh hoạt, cột phải cố định RỘNG HƠN
+    gap: 2rem;
+    align-items: flex-start;
+  }
+}
+
+// Gom các section chung style
+.sectionCard {
+
+  background-color: #fff;
+  padding: 1.5rem; // Padding nhỏ hơn chút
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  h2 {
+    font-size: 1.3rem; 
+    font-weight: 650;
+    color: #111827;
+    margin-bottom: 1.25rem; 
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; // Khoảng cách giữa Shipping và Review Cart
+}
+
+.red {
+    color: red;
+}
+
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; // Khoảng cách giữa các card
+    position: sticky; // Làm cột phải "dính" lại khi cuộn
+    top: 1.5rem; // Khoảng cách từ top khi dính
+}
+
+// --- Style cho Shipping Info ---
+.shippingInfo {
+    h2.shipping-title { // Style the title with icon
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: black; // Example red color like the image
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .address-loading, .no-address p {
+        padding: 20px;
+        text-align: center;
+        color: #888;
+        font-style: italic;
+    }
+    
+    .no-address {
+        text-align: center;
+        .add-address-btn { // Simple button style
+            margin-top: 10px;
+            padding: 8px 15px;
+            cursor: pointer;
+            // Add your button styles
+            background-color: #eee;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            &:hover {
+                background-color: #ddd;
+            }
+        }
+    }
+
+
+    .address-display {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start; // Align items to the top
+        padding: 10px 0; // Add some padding if needed
+    }
+
+    .address-details {
+        display: flex;
+        flex-direction: column;
+        gap: 5px; // Space between lines
+        flex-grow: 1; // Take available space
+        padding-right: 15px; // Space before buttons
+    }
+
+    .name-phone {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #333;
+    }
+
+    .address-line {
+        font-size: 0.95rem;
+        color: #555;
+        line-height: 1.4;
+    }
+
+    .address-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px; // Space between tag and button
+        flex-shrink: 0; // Prevent shrinking
+    }
+
+    .default-tag {
+        border: 1px solid #e57373; // Red border
+        color: #e57373; // Red text
+        padding: 3px 8px;
+        font-size: 0.75rem;
+        border-radius: 3px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .change-btn {
+        background: none;
+        border: none;
+        color: #007bff; // Blue link color
+        cursor: pointer;
+        padding: 0;
+        font-size: 0.95rem;
+        font-weight: 500;
+        white-space: nowrap;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+// --- Style cho Review Cart ---
+.reviewCart {
+    h2 {
+        margin-bottom: 15px; // Khoảng cách dưới tiêu đề "Review Your Order"
+    }
+}
+
+/* Optional: Wrapper nếu bạn muốn giới hạn chiều cao và cuộn */
+.review-table-wrapper {
+    max-height: 300px; /* Giới hạn chiều cao */
+    overflow-y: auto;  /* Thêm cuộn dọc nếu cần */
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin-top: 10px; // Khoảng cách trên bảng
+}
+
+/* Bảng review */
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead th {
+        background-color: #f8f9fa; // Màu nền nhạt cho tiêu đề
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 0.8rem;
+        color: #6c757d; // Màu chữ xám
+        text-transform: uppercase;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+
+
+    /* Căn chỉnh các cột tiêu đề */
+    .header-product { width: 45%; color: #111827;}
+    .header-price { width: 20%; text-align: center;  color: #111827;}
+    .header-quantity { width: 15%; text-align: center;  color: #111827;}
+    .header-subtotal { width: 20%; text-align: right;  color: #111827;}
+
+    tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        &:last-child {
+            border-bottom: none; // Hàng cuối không có viền dưới
+        }
+    }
+
+    tbody td {
+        padding: 12px;
+        vertical-align: middle;
+        font-size: 0.9rem;
+    }
+
+    /* Ô Product */
+    .cell-product {
+        .product-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .product-image {
+            width: 50px; // Kích thước ảnh nhỏ hơn
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .product-name {
+            font-weight: 600;
+            color: #333;
+            line-height: 1.3;
+        }
+        .size {
+            font-size: 0.8rem;
+        }
+
+        .size-value {
+            font-weight: 600;
+            color: #2563eb;
+        }
+    }
+
+    /* Ô Price & Subtotal */
+    .cell-price, .cell-subtotal {
+        text-align: center;
+        font-weight: 500;
+    }
+    .cell-subtotal {
+         text-align: right;
+         font-weight: 600; // Subtotal đậm hơn
+    }
+
+
+    /* Ô Quantity */
+    .cell-quantity {
+        text-align: center;
+        font-weight: 600;
+    }
+}
+
+// --- Style cho Discount và Xu Card ---
+.discountCard, .xuCard {
+    h2 { margin-bottom: 1rem; }
+}
+
+.coinInfo{
+    color: red;
+}
+
+.coin-value{
+    font-weight: 600;
+    color: #2563eb;
+} 
+
+.applySection {
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  .applyIcon { color: #9ca3af; flex-shrink: 0; }
+
+  input {
+    flex-grow: 1;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    margin: 0;
+     &:focus {
+      outline: none; border-color: #3b82f6; box-shadow: 0 0 0 1px #3b82f6;
+    }
+  }
+
+  button {
+    padding: 0.6rem 1rem;
+    background-color: #44d709; 
+    color: #fff; 
+    border: none; 
+    border-radius: 0.375rem;
+    font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+    transition: background-color 0.2s;
+    &:hover { background-color: #d1d5db; }
+  }
+}
+
+// --- Style cho Payment Method ---
+.paymentMethod {
+  h2 { margin-bottom: 1rem; }
+}
+
+.paymentOptions {
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+
+.paymentOption {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem;
+  border: 1px solid #d1d5db; border-radius: 0.375rem; cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  background-color: #fff;
+
+  input[type="radio"] {
+    appearance: none; width: 16px; height: 16px; border: 2px solid #d1d5db; border-radius: 50%;
+    margin-right: 0.5rem; position: relative;
+     &:checked {
+         border-color: #3b82f6;
+         &::after {
+             content: ''; display: block; width: 8px; height: 8px; background-color: #3b82f6;
+             border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+         }
+     }
+  }
+  span { font-size: 0.875rem; font-weight: 500; color: #374151; }
+  svg { color: #6b7280; flex-shrink: 0; }
+
+  &.selected {
+    border-color: #3b82f6; box-shadow: 0 0 0 1px #3b82f6; background-color: #eff6ff;
+    svg, span { color: #2563eb; }
+     input[type="radio"] {
+         border-color: #3b82f6;
+         &::after { background-color: #3b82f6; }
+     }
+  }
+}
+
+// --- Style cho Summary Card ---
+.summaryCard {
+    .pricingSummary { border-top: none; padding-top: 0; margin-bottom: 1rem; }
+}
+
+.pricingSummary {
+  font-size: 0.9rem;
+  div {
+    display: flex; justify-content: space-between; margin-bottom: 0.8rem; color: #4b5563;
+    span:last-child { font-weight: 600; color: #1f2937; }
+  }
+  .discountAmount, .xuAmount { span:last-child { color: #ef4444; } }
+  .total {
+    font-size: 1.125rem; font-weight: 700; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;
+     span:first-child { color: #111827; }
+     span:last-child { color: #3b82f6; }
+  }
+}
+
+.payNowButton {
+  width: 100%; padding: 0.9rem; background-color: #3b82f6; color: white; border: none; border-radius: 0.375rem;
+  font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s;
+  &:hover { background-color: #2563eb; }
+  &:disabled { background-color: #9ca3af; cursor: not-allowed; }
+}
+
+.secureNote {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-size: 0.75rem; color: #6b7280; margin-top: 1rem;
+}
+
+
+.discountAmount-1 {
+    display: inline-block; 
+    background-color: #f94f17; 
+    color: white; 
+    padding: 4px 10px; 
+    font-weight: bold;
+    font-size: 0.9em; 
+    line-height: 1.2; 
+    border-radius: 3px; 
+
+    background-image: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0) 4px, #ef5927 5px),
+                      radial-gradient(circle at 100% 0, rgba(0, 0, 0, 0) 4px, #e74d19 5px),
+                      radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 4px, #e04e1d 5px),
+                      radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0) 4px, #e55627 5px);
+    background-position: top left, top right, bottom left, bottom right;
+    background-repeat: no-repeat;
+    background-size: 50% 50%; 
+    position: relative; 
+    z-index: 1;
+}
+
+.appliedDiscount-1 {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+}
+
+
+.qTyColor {
+  color: #2563eb;
+}
+
+.appliedVoucher {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btnCoupon{
+  background-color: red;
+  color: #fff;
+  border-radius: 10%;
+  border: 1px solid #fff;
+}
+
+.titleVoucher {
+  font-weight: 600;
+}
+
+.appliedValueDisplay {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.discountAmount, .coinValueAmoun, .xuAmount {
+  color: red;
+}
+
